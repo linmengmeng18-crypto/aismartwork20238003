@@ -1,0 +1,17 @@
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw data & individual risk scores (Do NOT publish)
+*.csv
+*.xlsx
+*.docx
+*_risk_scores*
+raw_data/
+_extracted_materials/
+
+# Logs / Temporary files
+*.log
+*.tmp

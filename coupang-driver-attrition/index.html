@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>쿠팡 배송기사 이탈 예측과 리텐션 정책 · 프로젝트 소개</title>
+  <meta name="description" content="교육용 가상 데이터를 활용한 쿠팡 배송기사 이탈 예측 분석 및 리텐션 정책 제안 프로젝트">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+    <span class="loader-text">불러오는 중...</span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">P3</span>
+        <span>쿠팡 배송기사 이탈 예측</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 메뉴">
+        <a href="index.html" class="active" aria-current="page">프로젝트 소개</a>
+        <a href="analysis.html">데이터 분석</a>
+        <a href="policy.html">리텐션 정책</a>
+        <a href="report.html">최종 보고서</a>
+        <a href="motion.html">Motion Effect</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="ai.html">AI 활용</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero-split reveal" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">한림대학교 경영학과 · AI 스마트워크 기말 과제 · 발표자 왕린</span>
+        <h1 id="hero-title" style="margin: 0 0 14px; font-size: clamp(1.8rem, 3.3vw, 2.5rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25;">
+          쿠팡 배송기사 이탈 예측과<br>리텐션 정책
+        </h1>
+        <p style="margin: 0 0 18px; font-size: 1.05rem; color: var(--text-muted);">
+          배송기사의 이탈 위험을 데이터로 분석하고, 위탁 기사와 위험 상위 10%부터 근무 환경 개선을 시범 적용하는 리텐션 정책을 제안합니다.
+        </p>
+        <div class="callout callout-blue" style="padding: 14px 16px;">
+          <span class="callout-icon">핵심</span>
+          <div>
+            <p style="font-size: 0.92rem;">
+              이탈은 월급보다 근무시간·휴무·만족도 등 <strong>일하는 방식</strong>과 더 깊이 연결되어 있습니다.
+              위탁 기사와 이탈 위험 상위 10%부터 근무 환경 개선을 시범 적용하고, 효과를 확인한 뒤 확대합니다.
+            </p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a href="analysis.html" class="btn btn-primary">데이터 분석 결과 보기 →</a>
+          <a href="policy.html" class="btn btn-secondary">리텐션 정책 보기</a>
+          <a href="motion.html" class="btn btn-secondary">30초 Motion Effect</a>
+        </div>
+      </div>
+
+      <!-- Data-driven Minimal Visual -->
+      <aside class="hero-visual" aria-label="프로젝트 분석 흐름 요약">
+        <div class="visual-title">
+          <span>분석 및 정책 요약</span>
+          <span class="badge badge-gray">가상 데이터 기반</span>
+        </div>
+        <div class="mini-flow">
+          <div class="mini-step">
+            <div>
+              <strong>1. 현황 파악</strong>
+              <span>3,000명 중 6개월 내 826명 이탈</span>
+            </div>
+            <span class="mini-metric warn num">27.5%</span>
+          </div>
+          <div class="mini-step">
+            <div>
+              <strong>2. 취약 집단</strong>
+              <span>위탁 기사 이탈률 (직고용 20.3% 대비 약 1.8배)</span>
+            </div>
+            <span class="mini-metric warn num">37.5%</span>
+          </div>
+          <div class="mini-step">
+            <div>
+              <strong>3. 예측 모델 선별</strong>
+              <span>로지스틱 회귀 0.783 · XGBoost 0.780</span>
+            </div>
+            <span class="mini-metric num">AUC 약 0.78</span>
+          </div>
+          <div class="mini-step">
+            <div>
+              <strong>4. 시뮬레이션 (모델 기준)</strong>
+              <span>휴무 +1일 &amp; 근무 −1시간 적용 시</span>
+            </div>
+            <span class="mini-metric ok num">27.3% → 약 18.0%</span>
+          </div>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 0.8rem; color: var(--text-muted);">
+          ※ 교육용 가상 데이터(P3_driver_attrition.csv) 기반 분석이며 실제 쿠팡의 공식 통계가 아닙니다.
+        </p>
+      </aside>
+    </section>
+
+    <!-- 해결할 문제 -->
+    <section class="section reveal" aria-labelledby="problem-heading">
+      <div class="callout callout-warn">
+        <span class="callout-icon">문제</span>
+        <div>
+          <h2 id="problem-heading" style="margin: 0 0 6px; font-size: 1.15rem;">해결할 문제</h2>
+          <p>
+            배송기사의 6개월 내 이탈률이 <strong>27.5%(3,000명 중 826명)</strong>로 높게 나타납니다.
+            한정된 운영 자원 속에서 <strong>누구에게, 어떤 조치를 먼저</strong> 적용해야 이탈을 효과적으로 줄일 수 있는가?
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 핵심 지표 카드 (확정 수치 6개) -->
+    <section class="section reveal" aria-labelledby="kpi-heading">
+      <div class="section-header">
+        <span class="section-num">Key Metrics</span>
+        <h2 id="kpi-heading">핵심 지표 한눈에 보기</h2>
+        <p class="section-desc">모든 수치는 확정 데이터셋(<code>site-data.json</code>) 및 최종 보고서 기준입니다.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>분석 대상</span>
+            <span class="badge badge-gray">관측치</span>
+          </div>
+          <div class="kpi-value num" data-count="3000" data-suffix="명">3,000명</div>
+          <div class="kpi-note">재직 2,174명 / 이탈 826명</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>6개월 내 이탈률</span>
+            <span class="badge badge-warn">핵심 문제</span>
+          </div>
+          <div class="kpi-value warn num" data-count="27.5" data-decimals="1" data-suffix="%">27.5%</div>
+          <div class="kpi-note">826 / 3,000 (27.53%, 목표변수 <code>attrition_6m</code>)</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>위탁 기사 이탈률</span>
+            <span class="badge badge-warn">고이탈 집단</span>
+          </div>
+          <div class="kpi-value warn num" data-count="37.5" data-decimals="1" data-suffix="%">37.5%</div>
+          <div class="kpi-note">직고용 20.3% 대비 약 1.8배</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>예측 모델 AUC</span>
+            <span class="badge badge-blue">검증 600명</span>
+          </div>
+          <div class="kpi-value accent num">약 0.78</div>
+          <div class="kpi-note">로지스틱 회귀 0.783 · XGBoost 0.780</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>시뮬레이션 예상 이탈 확률</span>
+            <span class="badge badge-ok">모델 기반</span>
+          </div>
+          <div class="kpi-value ok num" style="font-size: 1.55rem;">27.3% → 약 18.0%</div>
+          <div class="kpi-note">휴무 +1일 &amp; 근무 −1시간 적용 (실제 효과 미검증)</div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-label">
+            <span>선제 관리 대상 (상위 10%)</span>
+            <span class="badge badge-blue">우선 지원</span>
+          </div>
+          <div class="kpi-value accent num" data-count="300" data-suffix="명">300명</div>
+          <div class="kpi-note">평균 이탈 위험 70.5% (지원 목적 활용)</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 최종 제안 4가지 미리보기 -->
+    <section class="section reveal" aria-labelledby="proposals-preview-heading">
+      <div class="section-header">
+        <span class="section-num">Retention Policy Preview</span>
+        <h2 id="proposals-preview-heading">최종 제안 4가지 미리보기</h2>
+        <p class="section-desc">데이터 분석과 시뮬레이션 결과를 바탕으로 도출한 단계적 리텐션 전략입니다.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="proposal-card">
+          <span class="proposal-num">제안 ① 핵심 패키지</span>
+          <h3>휴무일 +1일 · 일 근무시간 −1시간</h3>
+          <p>
+            두 근무 조건 개선을 함께 적용합니다. 모델 시뮬레이션 기준 전체 평균 예상 이탈 확률이 27.3%에서 약 18.0%로 낮아집니다.
+          </p>
+        </article>
+
+        <article class="proposal-card">
+          <span class="proposal-num">제안 ② 위탁 기사 전용 지원</span>
+          <h3>업무 부담 완화 및 근무 환경 점검</h3>
+          <p>
+            이탈률 37.5%인 위탁 기사를 대상으로 성과급 부담을 완화하고, 배송량·경로 배정 조정 및 근무 환경 점검을 지원합니다.
+          </p>
+        </article>
+
+        <article class="proposal-card">
+          <span class="proposal-num">제안 ③ 고위험군 선제 관리</span>
+          <h3>이탈 위험 상위 10%(300명) 우선 적용</h3>
+          <p>
+            예측 위험 상위 10%(300명)를 매월 점검하고 ① 핵심 패키지를 우선 적용합니다. 점수는 불이익이 아닌 지원 참고용으로만 사용합니다.
+          </p>
+        </article>
+
+        <article class="proposal-card">
+          <span class="proposal-num">제안 ④ 보조 수단</span>
+          <h3>비금전 인정·소복지 (개근상 제외)</h3>
+          <p>
+            감사 메시지·우수사례 인정, 휴게 공간 및 간식 등 소복지를 병행합니다. 휴무 확대 취지와 상충하는 <strong>개근상은 제외</strong>합니다.
+          </p>
+        </article>
+      </div>
+
+      <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="analysis.html" class="btn btn-primary">상세 데이터 분석 확인하기 →</a>
+        <a href="policy.html" class="btn btn-secondary">시뮬레이션·ROI 자세히 보기</a>
+      </div>
+    </section>
+
+    <!-- Page Pagination -->
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="analysis.html" class="pager-link next">
+        <span class="pager-dir">다음 페이지 →</span>
+        <span class="pager-title">2. 데이터 분석</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 AI 스마트워크 기말 과제 · 발표자 왕린</p>
+      <p>본 사이트의 분석 수치는 교육용 가상 데이터 기반이며 실제 쿠팡의 공식 통계가 아닙니다.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동" title="맨 위로">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/audio-player.js"></script>
+</body>
+</html>

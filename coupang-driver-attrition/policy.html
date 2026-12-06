@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>리텐션 정책 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <meta name="description" content="최종 제안 4가지, What-if 시뮬레이션, 고위험군 선제 관리, 가정 기반 비용 대비 효과(ROI), 단계별 실행 계획">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+    <span class="loader-text">불러오는 중...</span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">P3</span>
+        <span>쿠팡 배송기사 이탈 예측</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 메뉴">
+        <a href="index.html">프로젝트 소개</a>
+        <a href="analysis.html">데이터 분석</a>
+        <a href="policy.html" class="active" aria-current="page">리텐션 정책</a>
+        <a href="report.html">최종 보고서</a>
+        <a href="motion.html">Motion Effect</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="ai.html">AI 활용</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" data-chart="true">
+    <div class="page-hero reveal">
+      <span class="eyebrow">03 · Retention Policy</span>
+      <h1>리텐션 정책 제안 및 시뮬레이션</h1>
+      <p class="page-lead">
+        분석 결과를 실행 가능한 4가지 제안으로 연결하고, 모델 기반 What-if 시뮬레이션과 가정 기반 비용 대비 효과(ROI)를 검토합니다.
+      </p>
+    </div>
+
+    <!-- 섹션 1: 최종 제안 4가지 -->
+    <section class="section reveal" aria-labelledby="p-sec1">
+      <div class="section-header">
+        <span class="section-num">Section 01</span>
+        <h2 id="p-sec1">최종 제안 4가지</h2>
+        <p class="section-desc">일하는 방식 개선과 고위험 집단 집중 지원을 중심으로 구성했습니다.</p>
+      </div>
+      <div class="grid grid-2">
+        <article class="proposal-card">
+          <span class="proposal-num">① 핵심 패키지</span>
+          <h3>휴무일 +1일, 일 근무시간 −1시간 함께 적용</h3>
+          <p>모델 시뮬레이션 기준 평균 예상 이탈 확률이 27.3%에서 약 18.0%로 낮아집니다.</p>
+        </article>
+        <article class="proposal-card">
+          <span class="proposal-num">② 위탁 기사 전용 지원</span>
+          <h3>성과급 부담 완화 및 배송량·경로 조정</h3>
+          <p>이탈률 37.5%인 위탁 기사를 대상으로 성과급 부담을 완화하고 배송량·경로 배정 조정과 근무 환경 점검을 지원합니다.</p>
+        </article>
+        <article class="proposal-card">
+          <span class="proposal-num">③ 고위험군 선제 관리</span>
+          <h3>이탈 위험 상위 10%(300명) 매월 점검</h3>
+          <p>이탈 위험 상위 10%(300명)를 매월 점검하고 ① 핵심 패키지를 우선 적용합니다.</p>
+        </article>
+        <article class="proposal-card">
+          <span class="proposal-num">④ 보조 수단</span>
+          <h3>비금전 인정·소복지 (개근상 제외)</h3>
+          <p>감사·우수사례 인정, 휴게 공간, 간식 등 비금전 인정과 소복지를 제공합니다. <strong>개근상은 제외</strong>합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 2: What-if 시뮬레이션 -->
+    <section class="section reveal" aria-labelledby="p-sec2">
+      <div class="section-header">
+        <span class="section-num">Section 02</span>
+        <h2 id="p-sec2">What-if 시뮬레이션 (모델 기반)</h2>
+        <p class="section-desc">학습한 XGBoost 모델에서 3,000명의 조건을 일괄 변경해 예상 이탈 확률을 재계산했습니다 (상·하한: 휴무일 ≤ 3일, 근무시간 ≥ 6시간).</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">시나리오별 평균 예상 이탈 확률</h3>
+            <span class="badge badge-blue">모델 시뮬레이션</span>
+          </div>
+          <div class="chart-canvas-wrap" id="chartWhatIf"></div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom: 12px;">시뮬레이션 결과표 (3,000명 전체)</h3>
+          <div class="table-wrap" style="box-shadow: none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>시나리오</th>
+                  <th class="num">평균 예상 이탈 확률</th>
+                  <th class="num">기준 대비</th>
+                  <th class="num">예상 이탈 감소 인원</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>기준 (현재)</td>
+                  <td class="num">27.3%</td>
+                  <td class="num">-</td>
+                  <td class="num">-</td>
+                </tr>
+                <tr>
+                  <td>휴무일 +1일</td>
+                  <td class="num">21.9%</td>
+                  <td class="num">−5.4%p</td>
+                  <td class="num">약 162명</td>
+                </tr>
+                <tr>
+                  <td>근무시간 −1시간</td>
+                  <td class="num">22.7%</td>
+                  <td class="num">−4.6%p</td>
+                  <td class="num">약 139명</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>휴무 +1일 &amp; 근무 −1시간 (핵심 패키지)</strong></td>
+                  <td class="num text-ok">18.0%</td>
+                  <td class="num text-ok">−9.3%p</td>
+                  <td class="num text-ok">약 280명</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- 필수 주의 문구 (그래프 바로 아래) -->
+      <div class="callout callout-warn">
+        <span class="callout-icon">유의</span>
+        <div>
+          <h4>시뮬레이션 결과 해석 시 주의사항</h4>
+          <ul>
+            <li>시뮬레이션은 모델의 예측이며 <strong>실제로 증명된 효과가 아닙니다.</strong></li>
+            <li>약 18.0%는 모든 요인을 평균한 값이며 대상별로 효과가 다릅니다.</li>
+            <li>휴무일이 이미 주 3일인 595명은 상한 때문에 +1일 효과가 적용되지 않습니다(실제 적용 대상 2,405명).</li>
+            <li>근무시간 −1시간은 관측 범위(최소 7시간)를 벗어난 외삽을 포함하며, 8시간 미만 48명(1.6%)은 해석 신뢰도가 낮습니다.</li>
+            <li>일부 자료에서 약 18~19% 범위로 논의되나, 본 사이트는 확정 수치표의 재계산 값인 <strong>18.0%</strong>를 기준으로 통일합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 위험 상위 10% 선제 관리 -->
+    <section class="section reveal" aria-labelledby="p-sec3">
+      <div class="section-header">
+        <span class="section-num">Section 03</span>
+        <h2 id="p-sec3">위험 상위 10%(300명) 선제 관리 효과</h2>
+        <p class="section-desc">핵심 패키지(휴무 +1일 &amp; 근무 −1시간)를 고위험군에 집중 적용한 모델 시뮬레이션 결과입니다.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="kpi-card">
+          <div class="kpi-label"><span>적용 전 → 후 평균 위험</span><span class="badge badge-blue">모델 기준</span></div>
+          <div class="kpi-value ok num" style="font-size: 1.55rem;">70.5% → 51.1%</div>
+          <div class="kpi-note">상위 10%(300명) 대상</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span>예상 이탈 방지</span><span class="badge badge-ok">모델 기준</span></div>
+          <div class="kpi-value ok num">약 58명</div>
+          <div class="kpi-note">고위험군 집중 적용 시</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span>대상 내 위탁 기사 비중</span><span class="badge badge-warn">연계 필요</span></div>
+          <div class="kpi-value warn num">235명 (78.3%)</div>
+          <div class="kpi-note">제안 ②와 제안 ③을 함께 적용</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 4: 비용 대비 효과 (ROI) - 가정 기반 추정치 -->
+    <section class="section reveal" aria-labelledby="p-sec4">
+      <div class="section-header">
+        <span class="section-num">Section 04 · <span class="badge badge-warn">가정 기반 추정치</span></span>
+        <h2 id="p-sec4">비용 대비 효과 (ROI)</h2>
+        <p class="section-desc">
+          원본 CSV에는 비용 데이터가 없으므로 아래 기준은 <strong>명시적 가정</strong>입니다. 실제 ROI는 현장의 실제 비용으로 다시 계산해야 합니다.
+        </p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <div class="callout callout-blue">
+          <span class="callout-icon">가정 1</span>
+          <div>
+            <h4>기사 1명 이탈 시 비용 = 400만원</h4>
+            <p>채용·교육·배송 공백 비용을 합산한 가정치입니다.</p>
+          </div>
+        </div>
+        <div class="callout callout-blue">
+          <span class="callout-icon">가정 2</span>
+          <div>
+            <h4>핵심 패키지 1인당 지원 비용 = 60만원</h4>
+            <p>6개월 기준 1인당 지원 비용 가정치입니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+        계산식: <code>ROI = (절감액 − 비용) ÷ 비용</code> · <code>절감액 = 예상 이탈 감소 인원 × 400만원</code> · <code>비용 = 대상 인원 × 60만원</code> · <code>손익분기 비용 = 절감액 ÷ 대상 인원</code>
+      </p>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="card-title" style="margin: 0;">적용 대상별 ROI 비교</h3>
+            <span class="badge badge-warn">가정</span>
+          </div>
+          <div class="table-wrap" style="box-shadow: none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>적용 대상</th>
+                  <th class="num">인원</th>
+                  <th class="num">비용</th>
+                  <th class="num">절감액</th>
+                  <th class="num">ROI</th>
+                  <th class="num">손익분기 비용</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>전체 기사</td>
+                  <td class="num">3,000명</td>
+                  <td class="num">18.0억원</td>
+                  <td class="num">11.2억원</td>
+                  <td class="num text-warn">-38%</td>
+                  <td class="num">37.3만원/인</td>
+                </tr>
+                <tr>
+                  <td>위탁 기사 전체</td>
+                  <td class="num">1,261명</td>
+                  <td class="num">7.6억원</td>
+                  <td class="num">6.3억원</td>
+                  <td class="num text-warn">-16%</td>
+                  <td class="num">50.2만원/인</td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>위험 상위 10%</strong></td>
+                  <td class="num">300명</td>
+                  <td class="num">1.8억원</td>
+                  <td class="num">2.3억원</td>
+                  <td class="num text-ok">+29%</td>
+                  <td class="num">77.6만원/인</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="chart-caption">
+            <strong>해석:</strong> 가정 비용 기준으로 전체 일괄 적용은 손해(−38%)이지만, <strong>위험 상위 10%에 집중하면 이익(+29%)</strong>이 발생합니다.
+          </p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">상위 10%(300명) 1인당 비용별 ROI 민감도</h3>
+            <span class="badge badge-warn">가정</span>
+          </div>
+          <div class="chart-canvas-wrap" id="chartRoiSensitivity"></div>
+          <p class="chart-caption">
+            <strong>민감도:</strong> 30만원(+159%), 60만원(+29%), 100만원(−22%), 150만원(−48%)이며, 손익분기 비용은 약 77.6만원/인입니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 5: 정책별 실행 방향 -->
+    <section class="section reveal" aria-labelledby="p-sec5">
+      <div class="section-header">
+        <span class="section-num">Section 05</span>
+        <h2 id="p-sec5">정책별 실행 방향</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">제안 ①</span>
+          <h3 class="card-title">핵심 패키지: 휴무 +1일 &amp; 근무 −1시간</h3>
+          <p class="card-sub">
+            주당 휴무일(이탈자 1.77일 vs 잔류자 2.00일)과 일 근무시간(10.14시간 vs 9.79시간)의 차이가 근거입니다.
+            단계적 적용 후 배송 지연과 인력 공백을 확인하며, 휴무 확대와 상충하는 <strong>개근상은 제외</strong>합니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-warn" style="margin-bottom: 8px;">제안 ② · 법적 검토 필수</span>
+          <h3 class="card-title">위탁 기사 전용 지원</h3>
+          <p class="card-sub">
+            위탁 기사는 이탈률 37.5%(직고용의 약 1.8배), 일 배송량 약 270건(직고용 219건), 성과급 비중 0.45(직고용 0.15)입니다.
+            과중 구역 조정과 배차 지원을 추진하되, 위탁 기사에게 근무시간·휴무를 직접 지시하면 <strong>근로자성 문제</strong>가 생길 수 있으므로 노무·법무 검토 후 "지원과 권고" 형태로 설계합니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-blue" style="margin-bottom: 8px;">제안 ③ · 윤리 준수</span>
+          <h3 class="card-title">고위험군 선제 관리</h3>
+          <p class="card-sub">
+            위험 상위 10%(300명) 명단을 매월 점검하고 ① 핵심 패키지를 우선 적용합니다.
+            위험 점수는 지원 목적으로만 사용하며, 불이익이나 자동 인사 결정에 사용하지 않습니다.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="badge badge-ok" style="margin-bottom: 8px;">제안 ④ · 보조 수단</span>
+          <h3 class="card-title">비금전 인정·소복지</h3>
+          <p class="card-sub">
+            감사 메시지, 우수 사례 공유, 휴게 공간·간식 지원을 운영합니다(개근상 제외).
+            이번 데이터로는 효과 크기를 수치화할 수 없으므로 시범 운영 후 만족도 변화로 확인합니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 섹션 6: 단계별 실행 계획 -->
+    <section class="section reveal" aria-labelledby="p-sec6">
+      <div class="section-header">
+        <span class="section-num">Section 06</span>
+        <h2 id="p-sec6">단계별 실행 계획과 검증 (6개월 로드맵)</h2>
+        <p class="section-desc">적용 그룹과 비적용 비교 그룹을 나눠 실제 효과를 검증하며, 휴무·근무시간 조정으로 줄어드는 인력은 채용 또는 구역 조정으로 보완합니다.</p>
+      </div>
+
+      <div class="flow-steps" style="margin-bottom: 20px;">
+        <article class="flow-step">
+          <span class="flow-step-badge">1단계 (1~2개월)</span>
+          <h3>현장 점검 및 대상 확정</h3>
+          <p>위탁 기사 근무 환경 점검, 상위 10%(300명) 명단 확정 및 우선 지원 대상 지정</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step-badge">2단계 (3~4개월)</span>
+          <h3>시범 적용 및 대조 비교</h3>
+          <p>대상 일부에 ① 핵심 패키지 적용 후 비적용 비교 그룹과 이탈률·배송 지연 비교</p>
+        </article>
+        <article class="flow-step">
+          <span class="flow-step-badge">3단계 (5~6개월)</span>
+          <h3>효과 검증 후 확대 결정</h3>
+          <p>실제 이탈률 변화와 실제 비용 기준 ROI를 검증해 전사 확대 여부 결정</p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>할 일</th>
+              <th>확인할 지표</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1단계 (1~2개월)</strong></td>
+              <td>위탁 기사 근무 환경 점검, 상위 10% 명단 확정</td>
+              <td>점검 건수, 직무 만족도</td>
+            </tr>
+            <tr>
+              <td><strong>2단계 (3~4개월)</strong></td>
+              <td>대상 일부에 ① 적용, 비적용 그룹과 비교</td>
+              <td>이탈률 차이, 배송 지연 여부</td>
+            </tr>
+            <tr>
+              <td><strong>3단계 (5~6개월)</strong></td>
+              <td>효과·비용 검증 후 확대 여부 결정</td>
+              <td>실제 ROI, 이탈률</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="analysis.html" class="pager-link prev">
+        <span class="pager-dir">← 이전 페이지</span>
+        <span class="pager-title">2. 데이터 분석</span>
+      </a>
+      <a href="report.html" class="pager-link next">
+        <span class="pager-dir">다음 페이지 →</span>
+        <span class="pager-title">4. 최종 보고서</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 AI 스마트워크 기말 과제 · 발표자 왕린</p>
+      <p>본 사이트의 분석 수치는 교육용 가상 데이터 기반이며 실제 쿠팡의 공식 통계가 아닙니다.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동" title="맨 위로">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/audio-player.js"></script>
+</body>
+</html>

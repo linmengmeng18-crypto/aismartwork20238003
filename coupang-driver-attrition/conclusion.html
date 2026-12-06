@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>최종 결론 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <meta name="description" content="프로젝트 핵심 결론, 기대 효과, 분석의 한계 및 대응 방안">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-spinner"></div>
+    <span class="loader-text">불러오는 중...</span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">P3</span>
+        <span>쿠팡 배송기사 이탈 예측</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 메뉴">
+        <a href="index.html">프로젝트 소개</a>
+        <a href="analysis.html">데이터 분석</a>
+        <a href="policy.html">리텐션 정책</a>
+        <a href="report.html">최종 보고서</a>
+        <a href="motion.html">Motion Effect</a>
+        <a href="conclusion.html" class="active" aria-current="page">최종 결론</a>
+        <a href="ai.html">AI 활용</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-hero reveal">
+      <span class="eyebrow">06 · Conclusion &amp; Limitations</span>
+      <h1>최종 결론 및 기대 효과</h1>
+      <p class="page-lead">
+        데이터 분석과 모델 시뮬레이션을 통해 도출한 핵심 결론, 실무적 기대 효과, 그리고 해석 시 반드시 고려해야 할 한계를 정리했습니다.
+      </p>
+    </div>
+
+    <!-- 핵심 결론 -->
+    <section class="section reveal" aria-labelledby="c-sec1">
+      <div class="section-header">
+        <span class="section-num">Section 01</span>
+        <h2 id="c-sec1">핵심 결론</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="badge badge-blue" style="margin-bottom: 10px;">결론 1</span>
+          <h3 class="card-title">일하는 방식과의 깊은 연관성</h3>
+          <p class="card-sub">이탈은 월급(d=−0.06)보다 <strong>근무시간·휴무·직무 만족도(d=−0.76)</strong> 등 일하는 방식과 더 깊이 연결되어 있습니다.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-warn" style="margin-bottom: 10px;">결론 2</span>
+          <h3 class="card-title">위탁 기사와 고위험군 우선 지원</h3>
+          <p class="card-sub">위탁 기사의 이탈률(37.5%)이 직고용(20.3%)보다 높아 <strong>위탁 기사와 위험 상위 10%(300명)</strong>를 우선 대상으로 삼아야 합니다.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok" style="margin-bottom: 10px;">결론 3</span>
+          <h3 class="card-title">핵심 패키지 시범 검증 필요</h3>
+          <p class="card-sub">휴무 +1일 &amp; 근무 −1시간 패키지는 예상 이탈 확률을 27.3% → 약 18.0%로 낮출 수 있으나, <strong>시범 운영으로 실제 효과를 검증</strong>해야 합니다.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-ok" style="margin-bottom: 10px;">결론 4 · <span style="font-weight:700;">가정 기반</span></span>
+          <h3 class="card-title">선택적 집중 투자 시 효율 향상</h3>
+          <p class="card-sub">전체 일괄 적용(가정 기준 ROI −38%)보다 <strong>위험 상위 10%(300명)</strong>에 집중할 때 비용 대비 효과가 커집니다(가정 기준 ROI +29%).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 기대 효과 -->
+    <section class="section reveal" aria-labelledby="c-sec2">
+      <div class="section-header">
+        <span class="section-num">Section 02</span>
+        <h2 id="c-sec2">기대 효과</h2>
+      </div>
+      <div class="grid grid-4">
+        <article class="kpi-card">
+          <div class="kpi-label"><span>조기 탐지</span></div>
+          <div class="card-title" style="font-size: 1.05rem;">이탈 위험 조기 파악</div>
+          <div class="kpi-note">6개월 내 이탈 위험이 높은 집단을 사전에 식별</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span>우선순위</span></div>
+          <div class="card-title" style="font-size: 1.05rem;">고위험군 지원 우선순위</div>
+          <div class="kpi-note">위험 상위 10%와 위탁 기사부터 단계적 지원</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span>근거 기반</span></div>
+          <div class="card-title" style="font-size: 1.05rem;">근무 환경 개선의 근거</div>
+          <div class="kpi-note">휴무·근무시간·경로 난이도 조정의 데이터 근거 제공</div>
+        </article>
+        <article class="kpi-card">
+          <div class="kpi-label"><span>자원 효율</span></div>
+          <div class="card-title" style="font-size: 1.05rem;">제한된 자원의 효율적 배분</div>
+          <div class="kpi-note">일괄 지원 대비 시범 집중 적용으로 비용 효율 제고</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 분석의 한계 -->
+    <section class="section reveal" aria-labelledby="c-sec3">
+      <div class="section-header">
+        <span class="section-num">Section 03</span>
+        <h2 id="c-sec3">분석의 한계와 대응 방안</h2>
+        <p class="section-desc">본 프로젝트의 결과를 의사결정에 활용할 때 반드시 함께 확인해야 할 7가지 한계입니다.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>한계</th>
+              <th>설명</th>
+              <th>대응</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>시뮬레이션은 증명된 효과가 아님</strong></td>
+              <td>모델 예측이며 인과관계 보장 없음</td>
+              <td>시범 운영으로 확인</td>
+            </tr>
+            <tr>
+              <td><strong>약 18%는 전체 평균</strong></td>
+              <td>대상별로 효과가 다름 (상위 10%는 70.5% → 51.1%)</td>
+              <td>대상을 좁혀 적용</td>
+            </tr>
+            <tr>
+              <td><strong>근무시간 −1시간은 외삽</strong></td>
+              <td>8시간 미만 48명은 관측 범위 아래로 내려감</td>
+              <td>해당자는 제외하고 해석</td>
+            </tr>
+            <tr>
+              <td><strong>위탁·소복지 효과는 수치화 불가</strong></td>
+              <td>데이터에 해당 조치 정보 없음</td>
+              <td>시범 후 측정</td>
+            </tr>
+            <tr>
+              <td><strong>ROI는 가정값</strong></td>
+              <td>이탈 400만원, 지원 60만원은 가정</td>
+              <td>실제 비용으로 재계산</td>
+            </tr>
+            <tr>
+              <td><strong>위탁 근로자성</strong></td>
+              <td>근무 조건 지시 시 법적 문제 가능</td>
+              <td>노무·법무 검토</td>
+            </tr>
+            <tr>
+              <td><strong>가상 데이터</strong></td>
+              <td>실제 쿠팡 통계가 아님</td>
+              <td>실제 데이터로 재검증</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 마무리 카드 -->
+    <section class="section reveal" aria-label="발표 마무리">
+      <div class="card" style="text-align: center; padding: 36px 24px;">
+        <span class="eyebrow">Closing</span>
+        <h2 style="margin: 6px 0 10px; font-size: 1.55rem;">쿠팡 배송기사 이탈 예측과 리텐션 정책</h2>
+        <p style="margin: 0 0 16px; color: var(--text-muted); font-size: 0.98rem;">
+          발표자: <strong>왕린</strong> · 소속: <strong>한림대학교 경영학과</strong> · 과목: AI 스마트워크
+        </p>
+        <p style="margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--accent);">
+          「감사합니다.」
+        </p>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="motion.html" class="pager-link prev">
+        <span class="pager-dir">← 이전 페이지</span>
+        <span class="pager-title">5. Motion Effect</span>
+      </a>
+      <a href="ai.html" class="pager-link next">
+        <span class="pager-dir">다음 페이지 →</span>
+        <span class="pager-title">7. AI 활용</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 AI 스마트워크 기말 과제 · 발표자 왕린</p>
+      <p>본 사이트의 분석 수치는 교육용 가상 데이터 기반이며 실제 쿠팡의 공식 통계가 아닙니다.</p>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동" title="맨 위로">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/audio-player.js"></script>
+</body>
+</html>
