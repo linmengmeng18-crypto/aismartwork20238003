@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROI 및 실행 계획 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body data-base="..">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand"><span class="brand-badge">AI</span><span>쿠팡 배송기사 이탈 예측</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 내비게이션">
+        <a href="../index.html">홈</a>
+        <a href="about.html">프로젝트 소개</a>
+        <a href="data-analysis.html">데이터 분석</a>
+        <a href="prediction-model.html">AI 예측 모델</a>
+        <a href="simulation.html">시뮬레이션</a>
+        <a href="retention-policy.html">리텐션 정책</a>
+        <a href="roi-roadmap.html" class="active" aria-current="page">ROI 및 실행 계획</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="report.html">보고서 보기</a>
+        <a href="project-log.html">프로젝트 기록</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-music-header" id="headerMusicBtn" aria-label="배경음악 설정 열기">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>음악 설정</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="hero-subpage-inner hero-animate">
+      <span class="eyebrow">06 · ROI Analysis &amp; 6-Month Roadmap</span>
+      <h1>ROI 및 실행 계획</h1>
+      <p class="hero-lead">명시적 비용 가정에 기반한 투자수익률(ROI) 비교와 6개월 단계별 시범 운영 로드맵을 제시합니다.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 9.1 ROI 분석 -->
+    <section class="section reveal" aria-labelledby="roi-sec1">
+      <div class="section-header">
+        <span class="section-kicker">Section 01 · Return on Investment (가정 기반)</span>
+        <h2 id="roi-sec1">적용 대상별 ROI 분석 <span class="badge badge-gold">가정값 기반 계산</span></h2>
+        <p class="section-desc">원본 데이터에는 비용 자료가 없으므로 아래 가정값으로 계산했으며, 실제 적용 시 현장 실제 비용으로 재계산해야 합니다.</p>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom: 20px;">
+        <div class="callout callout-navy">
+          <span class="callout-tag">가정 1</span>
+          <div><h4>기사 1명 이탈 비용</h4><p><strong>400만원</strong> (채용·교육·배송 공백 포함)</p></div>
+        </div>
+        <div class="callout callout-navy">
+          <span class="callout-tag">가정 2</span>
+          <div><h4>핵심 패키지 1인당 비용</h4><p><strong>60만원</strong> (6개월 기준)</p></div>
+        </div>
+        <div class="callout callout-gold">
+          <span class="callout-tag">보조 지표</span>
+          <div><h4>상위 10% 손익분기 비용</h4><p><strong>1인당 77.6만원</strong> (이하일 때 순이익)</p></div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">적용 대상별 ROI 비교</h3>
+            <span class="badge badge-ok">상위 10% 집중 시 +29%</span>
+          </div>
+          <div class="chart-wrap" id="chartRoiTargets"></div>
+          <p class="chart-caption"><strong>해석:</strong> 전체 기사(-38%)나 위탁 전체(-16%) 일괄 적용은 손실이지만, 위험 상위 10%(300명)에 집중하면 <strong>+29%</strong>로 유리합니다.</p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">상위 10%(300명) 1인당 비용 민감도</h3>
+            <span class="badge badge-gold">가정값 민감도</span>
+          </div>
+          <div class="chart-wrap" id="chartRoiSensitivity"></div>
+          <p class="chart-caption"><strong>출처:</strong> 이탈 비용 400만원 가정 시 30만원(+159%), 60만원(+29%), 100만원(-22%), 150만원(-48%)</p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>적용 대상</th>
+              <th class="num">인원</th>
+              <th class="num">비용 (가정)</th>
+              <th class="num">절감액 (가정)</th>
+              <th class="num">ROI</th>
+              <th class="num">손익분기 비용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>전체 기사</td><td class="num">3,000명</td><td class="num">18.0억원</td><td class="num">11.2억원</td><td class="num text-risk">-38%</td><td class="num">37.3만원/인</td></tr>
+            <tr><td>위탁 기사 전체</td><td class="num">1,261명</td><td class="num">7.6억원</td><td class="num">6.3억원</td><td class="num text-risk">-16%</td><td class="num">50.2만원/인</td></tr>
+            <tr class="highlight-row"><td><strong>위험 상위 10%</strong></td><td class="num">300명</td><td class="num">1.8억원</td><td class="num">2.3억원</td><td class="num text-ok">+29%</td><td class="num text-ok">77.6만원/인</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 9.2 6개월 실행 로드맵 -->
+    <section class="section reveal" aria-labelledby="roi-sec2">
+      <div class="section-header">
+        <span class="section-kicker">Section 02 · 6-Month Execution Roadmap</span>
+        <h2 id="roi-sec2">6개월 단계별 실행 로드맵</h2>
+        <p class="section-desc">적용 그룹과 비교 그룹을 나누어 실제 효과를 확인하고, 줄어드는 배송 인력은 신규 채용 또는 구역 조정으로 보완합니다.</p>
+      </div>
+
+      <div class="timeline" style="margin-bottom: 22px;">
+        <article class="timeline-step">
+          <span class="timeline-badge">1단계 · 1~2개월</span>
+          <h3>근무 환경 점검 및 대상 확정</h3>
+          <p>위탁 기사 근무 환경 점검, 위험 상위 10%(300명) 명단 확정 및 우선 지원 대상 지정</p>
+          <div class="timeline-kpi"><strong>확인 지표:</strong> 점검 건수, 직무 만족도</div>
+        </article>
+        <article class="timeline-step">
+          <span class="timeline-badge">2단계 · 3~4개월</span>
+          <h3>시범 적용 및 비교 그룹 대조</h3>
+          <p>시범 그룹에 휴무 +1일·근무 -1시간 적용 후 비적용 비교 그룹과 결과 비교</p>
+          <div class="timeline-kpi"><strong>확인 지표:</strong> 이탈률 차이, 배송 지연 여부</div>
+        </article>
+        <article class="timeline-step">
+          <span class="timeline-badge">3단계 · 5~6개월</span>
+          <h3>효과·비용 검증 후 확대 결정</h3>
+          <p>실제 이탈률 변화와 실제 투입 비용 기반 ROI를 검증한 뒤 확대 여부 결정</p>
+          <div class="timeline-kpi"><strong>확인 지표:</strong> 실제 ROI, 이탈률</div>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>기간</th>
+              <th>주요 실행 내용</th>
+              <th>확인 지표</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1단계</strong></td><td>1~2개월</td><td>위탁 기사 근무 환경 점검, 위험 상위 10% 명단 확정</td><td>점검 건수, 직무 만족도</td></tr>
+            <tr><td><strong>2단계</strong></td><td>3~4개월</td><td>시범 그룹에 휴무 +1일·근무 -1시간 적용, 비교 그룹과 비교</td><td>이탈률 차이, 배송 지연 여부</td></tr>
+            <tr><td><strong>3단계</strong></td><td>5~6개월</td><td>효과와 비용 검증 후 확대 여부 결정</td><td>실제 ROI, 이탈률</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="retention-policy.html" class="pager-link prev"><span class="pager-dir">← 이전 페이지</span><span class="pager-title">리텐션 정책</span></a>
+      <a href="conclusion.html" class="pager-link next"><span class="pager-dir">다음 페이지 →</span><span class="pager-title">최종 결론</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 · AI 스마트워크 · 왕린</div>
+      <div class="footer-links"><a href="report.html">PDF 보고서 보기</a><a href="conclusion.html">최종 결론</a></div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+  <script src="../data/analysis-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/music-player.js"></script>
+</body>
+</html>

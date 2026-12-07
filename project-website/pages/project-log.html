@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로젝트 기록 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body data-base="..">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand"><span class="brand-badge">AI</span><span>쿠팡 배송기사 이탈 예측</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 내비게이션">
+        <a href="../index.html">홈</a>
+        <a href="about.html">프로젝트 소개</a>
+        <a href="data-analysis.html">데이터 분석</a>
+        <a href="prediction-model.html">AI 예측 모델</a>
+        <a href="simulation.html">시뮬레이션</a>
+        <a href="retention-policy.html">리텐션 정책</a>
+        <a href="roi-roadmap.html">ROI 및 실행 계획</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="report.html">보고서 보기</a>
+        <a href="project-log.html" class="active" aria-current="page">프로젝트 기록</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-music-header" id="headerMusicBtn" aria-label="배경음악 설정 열기">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>음악 설정</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="hero-subpage-inner hero-animate">
+      <span class="eyebrow">09 · Project Log &amp; AI Workflow</span>
+      <h1>프로젝트 기록 및 활용 AI 도구</h1>
+      <p class="hero-lead">데이터 분석, 보고서 작성, 웹사이트 제작 및 배포 과정에서 활용한 AI 도구와 제작 기록입니다.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 활용 AI 흐름 -->
+    <section class="section reveal" aria-labelledby="pl-ai">
+      <div class="section-header">
+        <span class="section-kicker">AI Collaboration Workflow</span>
+        <h2 id="pl-ai">단계별 AI 도구 활용 과정</h2>
+      </div>
+
+      <div class="callout callout-navy" style="margin-bottom: 22px;">
+        <span class="callout-tag">작업 흐름</span>
+        <div>
+          <p>
+            이번 과제는 ChatGPT, Antigravity, Claude 세 가지 AI를 단계별로 활용했습니다. ChatGPT는 분석 지시문을 작성하고, Antigravity는 코드로 데이터를 분석하고 그래프와 웹사이트를 만들었습니다. Claude는 결과를 검토해서 보고서를 작성했습니다. 이렇게 만든 파일은 GitHub에 올리고 Netlify와 연결해서 최종 웹사이트로 배포했습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>단계</th>
+              <th>도구 / 플랫폼</th>
+              <th>주요 역할</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>① 지시문 작성</strong></td><td>ChatGPT</td><td>분석 목적·방법을 정리한 분석 지시문 작성</td></tr>
+            <tr><td><strong>② 분석·웹 구축</strong></td><td>Antigravity</td><td>Python(pandas, scikit-learn, XGBoost, SHAP) 데이터 분석 및 HTML/CSS/JS 웹사이트 제작</td></tr>
+            <tr><td><strong>③ 검토·보고서</strong></td><td>Claude</td><td>분석 결과 검토, 원본 CSV 기반 수치 재계산·확인, 최종 보고서 작성</td></tr>
+            <tr><td><strong>④ 저장소 관리</strong></td><td>GitHub</td><td>정적 웹사이트 소스 코드 및 리소스 업로드</td></tr>
+            <tr><td><strong>⑤ 웹 배포</strong></td><td>Netlify</td><td>GitHub 저장소와 연결해 공개 웹사이트로 배포</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card card-accent-top">
+          <span class="badge badge-gold" style="margin-bottom: 8px;">검증 원칙</span>
+          <h3 class="card-title">데이터 무결성 및 투명성</h3>
+          <p class="card-sub">
+            AI가 생성한 수치를 그대로 사용하지 않고 원본 데이터(<code>P3_driver_attrition.csv</code>)로 다시 계산해 확인했으며,
+            데이터에 없는 비용·ROI 항목은 가정임을 명시했습니다.
+          </p>
+        </article>
+        <article class="card card-gold-top">
+          <span class="badge badge-navy" style="margin-bottom: 8px;">부가 콘텐츠</span>
+          <h3 class="card-title">30초 Motion Effect 요약 영상</h3>
+          <p class="card-sub" style="margin-bottom: 12px;">
+            핵심 내용을 5개 장면(30초)으로 요약한 인터랙티브 Motion Effect HTML도 함께 제작했습니다.
+          </p>
+          <a href="../assets/P3_Driver_Attrition_MotionEffect.html" target="_blank" rel="noopener" class="btn btn-navy btn-sm">Motion Effect 새 창에서 보기 →</a>
+        </article>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="report.html" class="pager-link prev"><span class="pager-dir">← 이전 페이지</span><span class="pager-title">보고서 보기</span></a>
+      <a href="../index.html" class="pager-link next"><span class="pager-dir">처음으로 →</span><span class="pager-title">홈</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 · AI 스마트워크 · 왕린</div>
+      <div class="footer-links"><a href="../index.html">홈</a><a href="report.html">PDF 보고서 보기</a></div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+  <script src="../data/analysis-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/music-player.js"></script>
+</body>
+</html>

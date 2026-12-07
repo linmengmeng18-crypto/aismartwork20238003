@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 예측 모델 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body data-base="..">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand"><span class="brand-badge">AI</span><span>쿠팡 배송기사 이탈 예측</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 내비게이션">
+        <a href="../index.html">홈</a>
+        <a href="about.html">프로젝트 소개</a>
+        <a href="data-analysis.html">데이터 분석</a>
+        <a href="prediction-model.html" class="active" aria-current="page">AI 예측 모델</a>
+        <a href="simulation.html">시뮬레이션</a>
+        <a href="retention-policy.html">리텐션 정책</a>
+        <a href="roi-roadmap.html">ROI 및 실행 계획</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="report.html">보고서 보기</a>
+        <a href="project-log.html">프로젝트 기록</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-music-header" id="headerMusicBtn" aria-label="배경음악 설정 열기">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>음악 설정</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="hero-subpage-inner hero-animate">
+      <span class="eyebrow">03 · Machine Learning Models &amp; SHAP</span>
+      <h1>AI 예측 모델</h1>
+      <p class="hero-lead">학습 80% / 검증 20%(600명) 분할 기준으로 3개 예측 모델의 성능을 비교하고, XGBoost의 SHAP 변수 중요도를 분석했습니다.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 6.1 모델 성능 비교 -->
+    <section class="section reveal" aria-labelledby="pm-comp">
+      <div class="section-header">
+        <span class="section-kicker">Section 01 · Model Evaluation</span>
+        <h2 id="pm-comp">검증 데이터(600명) 기준 모델 성능 비교</h2>
+        <p class="section-desc">데이터의 80%로 학습하고 20%(600명)를 이탈 비율 동일 분할(<code>random_state=42</code>)로 검증했습니다(클래스 가중치 미적용, 임계값 0.5).</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">모델 성능 지표 비교 차트</h3>
+            <div class="chart-controls" role="group" aria-label="비교 지표 선택">
+              <button type="button" class="chart-tab active" data-model-metric="auc">AUC</button>
+              <button type="button" class="chart-tab" data-model-metric="accuracy">정확도</button>
+              <button type="button" class="chart-tab" data-model-metric="precision">정밀도</button>
+              <button type="button" class="chart-tab" data-model-metric="recall">재현율</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartModelMetrics"></div>
+          <p class="chart-caption"><strong>출처:</strong> 검증 데이터 600명 직접 계산 · 상단 탭을 눌러 정확도·정밀도·재현율·AUC를 전환 비교하세요.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom: 12px;">모델별 성능 지표 표</h3>
+          <div class="table-wrap" style="box-shadow: none; margin-bottom: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>모델</th>
+                  <th class="num">정확도</th>
+                  <th class="num">정밀도</th>
+                  <th class="num">재현율</th>
+                  <th class="num">AUC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>로지스틱 회귀</td><td class="num">78.3%</td><td class="num">68.0%</td><td class="num">40.0%</td><td class="num text-navy">0.783</td></tr>
+                <tr><td>의사결정나무(깊이 5)</td><td class="num">74.2%</td><td class="num">56.0%</td><td class="num">28.5%</td><td class="num">0.706</td></tr>
+                <tr class="highlight-row"><td>XGBoost</td><td class="num">77.8%</td><td class="num">68.2%</td><td class="num">36.4%</td><td class="num text-gold">0.780</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-navy" style="padding: 14px 16px;">
+            <span class="callout-tag">선정 이유</span>
+            <p style="font-size: 0.89rem;">
+              로지스틱 회귀(0.783)와 XGBoost(0.780)의 AUC는 거의 같습니다. 본 프로젝트에서는 <strong>변수별 영향 확인과 조건 변경 시뮬레이션</strong>을 위해 <strong>XGBoost</strong>를 활용했습니다.
+              또한 기준 0.5에서는 재현율(36.4%~40.0%)이 낮으므로, 전체 예측 결과만 보기보다 <strong>위험 점수가 높은 대상을 우선 선별</strong>하는 접근이 적절합니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6.2 변수 중요도 (SHAP) -->
+    <section class="section reveal" aria-labelledby="pm-shap">
+      <div class="section-header">
+        <span class="section-kicker">Section 02 · Feature Importance</span>
+        <h2 id="pm-shap">XGBoost 변수 중요도 (SHAP 상위 8개)</h2>
+        <p class="section-desc">예측 모델이 이탈 확률을 계산할 때 각 변수가 기여한 평균 절댓값(|SHAP|) 순위입니다.</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">SHAP 평균 절댓값 상위 8개 변수</h3>
+            <span class="badge badge-gold">XGBoost SHAP</span>
+          </div>
+          <div class="chart-wrap" id="chartShapTop8"></div>
+          <p class="chart-caption"><strong>출처:</strong> XGBoost SHAP 직접 계산 (순열 중요도로 교차 확인)</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom: 12px;">상위 8개 변수 순위 및 해석</h3>
+          <div class="table-wrap" style="box-shadow: none; margin-bottom: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th class="num">순위</th>
+                  <th>변수명</th>
+                  <th class="num">평균 |SHAP|</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row"><td class="num">1</td><td>직무 만족도</td><td class="num text-gold">0.386</td></tr>
+                <tr><td class="num">2</td><td>근속 개월</td><td class="num">0.278</td></tr>
+                <tr><td class="num">3</td><td>성과급 비중</td><td class="num">0.236</td></tr>
+                <tr><td class="num">4</td><td>경로 난이도</td><td class="num">0.223</td></tr>
+                <tr><td class="num">5</td><td>일 근무시간</td><td class="num">0.215</td></tr>
+                <tr><td class="num">6</td><td>1:1 면담 횟수</td><td class="num">0.195</td></tr>
+                <tr><td class="num">7</td><td>주당 휴무일</td><td class="num">0.193</td></tr>
+                <tr><td class="num">8</td><td>출퇴근 시간</td><td class="num">0.193</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-gold" style="padding: 14px 16px;">
+            <span class="callout-tag">인과관계 주의</span>
+            <p style="font-size: 0.89rem;">
+              변수 중요도는 <strong>모델 예측에 기여한 정도</strong>를 나타내며, <strong>인과관계를 직접 증명하는 수치가 아닙니다.</strong>
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="data-analysis.html" class="pager-link prev"><span class="pager-dir">← 이전 페이지</span><span class="pager-title">데이터 분석</span></a>
+      <a href="simulation.html" class="pager-link next"><span class="pager-dir">다음 페이지 →</span><span class="pager-title">시뮬레이션</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 · AI 스마트워크 · 왕린</div>
+      <div class="footer-links"><a href="report.html">PDF 보고서 보기</a><a href="conclusion.html">최종 결론</a></div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+  <script src="../data/analysis-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/music-player.js"></script>
+</body>
+</html>

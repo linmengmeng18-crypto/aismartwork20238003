@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>시뮬레이션 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body data-base="..">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand"><span class="brand-badge">AI</span><span>쿠팡 배송기사 이탈 예측</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 내비게이션">
+        <a href="../index.html">홈</a>
+        <a href="about.html">프로젝트 소개</a>
+        <a href="data-analysis.html">데이터 분석</a>
+        <a href="prediction-model.html">AI 예측 모델</a>
+        <a href="simulation.html" class="active" aria-current="page">시뮬레이션</a>
+        <a href="retention-policy.html">리텐션 정책</a>
+        <a href="roi-roadmap.html">ROI 및 실행 계획</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="report.html">보고서 보기</a>
+        <a href="project-log.html">프로젝트 기록</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-music-header" id="headerMusicBtn" aria-label="배경음악 설정 열기">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>음악 설정</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="hero-subpage-inner hero-animate">
+      <span class="eyebrow">04 · What-if Policy Simulation</span>
+      <h1>조건 변경 시뮬레이션</h1>
+      <p class="hero-lead">학습한 XGBoost 모델에 3,000명의 근무 조건 변경을 입력해 예상 이탈 확률 변화를 비교했습니다. 아래 버튼이나 차트 막대를 클릭해 시나리오별 결과를 확인하세요.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 인터랙티브 시나리오 비교 -->
+    <section class="section reveal" aria-labelledby="sim-sec1">
+      <div class="section-header">
+        <span class="section-kicker">Interactive What-if Analysis</span>
+        <h2 id="sim-sec1">시나리오별 예상 이탈 확률 비교 (3,000명 기준)</h2>
+        <p class="section-desc">적용 범위 상·하한: 주당 휴무일 ≤ 3일, 일 근무시간 ≥ 6시간</p>
+      </div>
+
+      <article class="chart-card" style="margin-bottom: 24px;">
+        <div class="sim-buttons" role="group" aria-label="시뮬레이션 시나리오 선택">
+          <button type="button" class="sim-btn" data-sim-id="base">
+            <strong>현재 (기준)</strong>
+            <span>27.3% · 기준선</span>
+          </button>
+          <button type="button" class="sim-btn" data-sim-id="off">
+            <strong>휴무일 +1일</strong>
+            <span>21.9% (−5.4%p · 약 162명)</span>
+          </button>
+          <button type="button" class="sim-btn" data-sim-id="hours">
+            <strong>근무시간 -1시간</strong>
+            <span>22.7% (−4.6%p · 약 139명)</span>
+          </button>
+          <button type="button" class="sim-btn active" data-sim-id="package">
+            <strong>휴무 +1일 및 근무 -1시간</strong>
+            <span>18.0% (−9.3%p · 약 280명)</span>
+          </button>
+        </div>
+
+        <div class="chart-wrap" id="chartSimulation"></div>
+
+        <div class="sim-detail-box" aria-live="polite">
+          <div style="flex: 1; min-width: 240px;">
+            <h3 id="simDetailTitle">휴무 +1일 및 근무 -1시간</h3>
+            <p id="simDetailDesc">핵심 복합 패키지 적용 시 예상 이탈 확률이 18.0%까지 낮아지며 약 280명의 이탈 감소가 예측됩니다.</p>
+          </div>
+          <div class="sim-detail-metrics">
+            <div><small>예상 이탈 확률</small><strong id="simDetailRate" class="num">18.0%</strong></div>
+            <div><small>현재 대비 변화</small><strong id="simDetailDiff" class="num">-9.3%p</strong></div>
+            <div><small>예상 이탈 감소</small><strong id="simDetailAvoided" class="num">약 280명</strong></div>
+          </div>
+        </div>
+
+        <p class="chart-caption">
+          <strong>안내:</strong> 시뮬레이션 결과는 XGBoost 모델의 예측치이며, <strong>실제 정책 효과가 증명된 것은 아닙니다.</strong>
+        </p>
+      </article>
+
+      <div class="table-wrap" style="margin-bottom: 24px;">
+        <table>
+          <thead>
+            <tr>
+              <th>시나리오</th>
+              <th class="num">예상 이탈 확률</th>
+              <th class="num">현재 대비 변화</th>
+              <th class="num">예상 이탈 감소 인원</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>현재</td><td class="num">27.3%</td><td class="num">-</td><td class="num">-</td></tr>
+            <tr><td>휴무일 +1일</td><td class="num">21.9%</td><td class="num">-5.4%p</td><td class="num">약 162명</td></tr>
+            <tr><td>근무시간 -1시간</td><td class="num">22.7%</td><td class="num">-4.6%p</td><td class="num">약 139명</td></tr>
+            <tr class="highlight-row"><td><strong>휴무 +1일 및 근무 -1시간 (핵심 복합 패키지)</strong></td><td class="num text-ok">18.0%</td><td class="num text-ok">-9.3%p</td><td class="num text-ok">약 280명</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 7.3 한계 표시 -->
+      <div class="callout callout-risk">
+        <span class="callout-tag">해석 한계</span>
+        <div>
+          <h3>시뮬레이션 결과를 읽을 때 반드시 확인할 한계</h3>
+          <ul>
+            <li>주당 휴무일이 이미 3일인 <strong>595명(19.8%)</strong>은 상한 때문에 휴무 +1일 적용 효과가 반영되지 않습니다(실제 적용 대상 2,405명).</li>
+            <li>근무시간 -1시간 시나리오에서 8시간 미만 <strong>48명(1.6%)</strong>은 관측 범위(최소 7시간) 아래로 내려가는 외삽이므로 예측 신뢰도가 낮습니다.</li>
+            <li>시뮬레이션은 모델 입력 변화에 따른 예측 확률 변화이며, 실제 이탈 감소 인원으로 확정해 해석하지 않습니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="prediction-model.html" class="pager-link prev"><span class="pager-dir">← 이전 페이지</span><span class="pager-title">AI 예측 모델</span></a>
+      <a href="retention-policy.html" class="pager-link next"><span class="pager-dir">다음 페이지 →</span><span class="pager-title">리텐션 정책</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 · AI 스마트워크 · 왕린</div>
+      <div class="footer-links"><a href="report.html">PDF 보고서 보기</a><a href="conclusion.html">최종 결론</a></div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+  <script src="../data/analysis-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/music-player.js"></script>
+</body>
+</html>

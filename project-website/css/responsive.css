@@ -1,0 +1,117 @@
+/* ==========================================================================
+   responsive.css — PC / 태블릿 / 모바일 반응형 레이아웃
+   ========================================================================== */
+
+/* Small Desktop / Large Tablet (<= 1120px): Hamburger menu & compact hero */
+@media (max-width: 1120px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    box-shadow: var(--shadow-md);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 16px 18px;
+    gap: 4px;
+    max-height: calc(100vh - var(--header-h));
+    overflow-y: auto;
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav a {
+    padding: 11px 14px;
+    font-size: 0.95rem;
+  }
+
+  .main-nav a.active::after {
+    display: none;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+  }
+}
+
+/* Tablet (<= 900px) */
+@media (max-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-3,
+  .timeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sim-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile (<= 680px) */
+@media (max-width: 680px) {
+  .container {
+    padding: 28px 16px 64px;
+  }
+
+  .grid-2,
+  .grid-3,
+  .grid-4,
+  .timeline,
+  .sim-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .kpi-value {
+    font-size: 1.65rem;
+  }
+
+  th, td {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .pdf-frame {
+    height: 500px;
+  }
+
+  .pager-link {
+    max-width: none;
+    width: 100%;
+  }
+
+  .btn-music-header span {
+    display: none;
+  }
+
+  .music-widget {
+    right: 12px;
+    bottom: 12px;
+    width: 285px;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 144px;
+  }
+
+  .site-footer {
+    padding-bottom: 135px;
+  }
+}

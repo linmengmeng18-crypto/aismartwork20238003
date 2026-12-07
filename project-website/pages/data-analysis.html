@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>데이터 분석 · 쿠팡 배송기사 이탈 예측과 리텐션 정책</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/animation.css">
+</head>
+<body data-base="..">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand"><span class="brand-badge">AI</span><span>쿠팡 배송기사 이탈 예측</span></a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 페이지 내비게이션">
+        <a href="../index.html">홈</a>
+        <a href="about.html">프로젝트 소개</a>
+        <a href="data-analysis.html" class="active" aria-current="page">데이터 분석</a>
+        <a href="prediction-model.html">AI 예측 모델</a>
+        <a href="simulation.html">시뮬레이션</a>
+        <a href="retention-policy.html">리텐션 정책</a>
+        <a href="roi-roadmap.html">ROI 및 실행 계획</a>
+        <a href="conclusion.html">최종 결론</a>
+        <a href="report.html">보고서 보기</a>
+        <a href="project-log.html">프로젝트 기록</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn-music-header" id="headerMusicBtn" aria-label="배경음악 설정 열기">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <span>음악 설정</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-subpage">
+    <div class="hero-subpage-inner hero-animate">
+      <span class="eyebrow">02 · Exploratory &amp; Statistical Analysis</span>
+      <h1>데이터 분석</h1>
+      <p class="hero-lead">고용형태·지역별 이탈 현황, 직고용·위탁 근무 환경 차이, 그리고 이탈자와 잔류자의 통계적 차이를 분석했습니다.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- 5.1 고용형태별 & 지역별 이탈률 -->
+    <section class="section reveal" aria-labelledby="da-emp">
+      <div class="section-header">
+        <span class="section-kicker">Section 01 · Employment &amp; Region</span>
+        <h2 id="da-emp">고용형태별 · 지역별 이탈률 비교</h2>
+        <p class="section-desc">고용형태에 따른 이탈률 차이는 통계적으로 매우 유의하나(χ²=107.7, p&lt;0.001, Cramér's V=0.19), 지역별 차이는 유의하지 않았습니다(p=0.26).</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">고용형태별 6개월 이탈률</h3>
+            <span class="badge badge-risk">위탁 약 1.8배</span>
+          </div>
+          <div class="chart-wrap" id="chartEmpAttrition"></div>
+          <p class="chart-caption">
+            <strong>출처:</strong> P3_driver_attrition.csv (직고용 1,739명 20.3% vs 위탁 1,261명 37.5%, 단위: %)
+          </p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">지역별 6개월 이탈률</h3>
+            <span class="badge badge-gray">p=0.26 (유의하지 않음)</span>
+          </div>
+          <div class="chart-wrap" id="chartRegionAttrition"></div>
+          <p class="chart-caption">
+            <strong>해석:</strong> 호남(34.3%)~영남(26.1%) 범위로 차이가 있으나 통계적으로 유의하지 않아, 지역별 대책보다 <strong>고용형태별 대책이 우선</strong>입니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5.2 직고용·위탁 근무 환경 비교 -->
+    <section class="section reveal" aria-labelledby="da-env">
+      <div class="section-header">
+        <span class="section-kicker">Section 02 · Work Environment</span>
+        <h2 id="da-env">직고용 · 위탁 근무 환경 비교</h2>
+        <p class="section-desc">항목 버튼을 눌러 개별 지표 비교로 전환하거나 전체 5개 항목을 한눈에 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 18px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">고용형태별 근무 환경 비교 차트</h3>
+            <div class="chart-controls" role="group" aria-label="근무 환경 항목 선택">
+              <button type="button" class="chart-tab active" data-env-key="all">전체 보기</button>
+              <button type="button" class="chart-tab" data-env-key="1on1">1:1 면담</button>
+              <button type="button" class="chart-tab" data-env-key="deliveries">일 배송량</button>
+              <button type="button" class="chart-tab" data-env-key="workHours">근무시간</button>
+              <button type="button" class="chart-tab" data-env-key="satisfaction">만족도</button>
+              <button type="button" class="chart-tab" data-env-key="incentive">성과급</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWorkEnv"></div>
+          <p class="chart-caption">
+            <strong>출처:</strong> P3_driver_attrition.csv 직접 계산 (직고용 1,739명, 위탁 1,261명)
+          </p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" style="margin-bottom: 12px;">근무 환경 비교표</h3>
+          <div class="table-wrap" style="box-shadow: none;">
+            <table>
+              <thead>
+                <tr>
+                  <th>항목</th>
+                  <th class="num">직고용</th>
+                  <th class="num">위탁</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>6개월 1:1 면담 평균</td><td class="num">3.0회</td><td class="num text-risk">1.1회</td></tr>
+                <tr><td>일 배송량</td><td class="num">219건</td><td class="num text-risk">270건</td></tr>
+                <tr><td>일 근무시간</td><td class="num">9.7시간</td><td class="num text-risk">10.2시간</td></tr>
+                <tr><td>직무 만족도 (5점)</td><td class="num">3.68점</td><td class="num text-risk">3.33점</td></tr>
+                <tr><td>성과급 비중</td><td class="num">0.15</td><td class="num text-risk">0.45</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-gold" style="margin-top: 16px; padding: 14px 16px;">
+            <span class="callout-tag">주의</span>
+            <p style="font-size: 0.88rem;">
+              이 결과는 관찰된 <strong>상관관계</strong>이며, 고용형태 자체가 이탈의 직접 원인이라고 단정할 수 없습니다. 면담 부족·고강도 근무·성과급 구조가 함께 작용했을 가능성이 있습니다.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5.3 이탈자와 잔류자 비교 -->
+    <section class="section reveal" aria-labelledby="da-diff">
+      <div class="section-header">
+        <span class="section-kicker">Section 03 · Attrited vs Retained</span>
+        <h2 id="da-diff">이탈자와 잔류자 비교 (Welch t-검정)</h2>
+        <p class="section-desc">주요 8개 변수의 평균 차이와 13개 수치 변수의 효과 크기(Cohen's d)를 함께 확인합니다.</p>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 20px;">
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">주요 8개 요인 평균 비교</h3>
+            <span class="badge badge-navy">그룹 막대그래프</span>
+          </div>
+          <div class="chart-wrap" id="chartGroupCompare"></div>
+          <p class="chart-caption"><strong>출처:</strong> P3_driver_attrition.csv (이탈 826명 vs 잔류 2,174명)</p>
+        </article>
+
+        <article class="chart-card">
+          <div class="chart-head">
+            <h3 class="chart-title">집단 차이 효과 크기 (Cohen's d)</h3>
+            <span class="badge badge-gold">13개 수치 변수</span>
+          </div>
+          <div class="chart-wrap" id="chartCohenD"></div>
+          <p class="chart-caption"><strong>해석 기준:</strong> |d| 0.2 작음, 0.5 중간, 0.8 큼 (직무 만족도 d=−0.76 최대)</p>
+        </article>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom: 22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>요인</th>
+              <th class="num">이탈자 평균</th>
+              <th class="num">잔류자 평균</th>
+              <th class="num">Cohen's d</th>
+              <th>비교 해석</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row"><td>직무 만족도(5점)</td><td class="num text-risk">3.13</td><td class="num">3.69</td><td class="num">-0.76</td><td>이탈자가 가장 뚜렷하게 낮음</td></tr>
+            <tr><td>1:1 면담 횟수(6개월)</td><td class="num">1.66</td><td class="num">2.37</td><td class="num">-0.41</td><td>이탈자가 적음</td></tr>
+            <tr><td>일 근무시간</td><td class="num text-risk">10.14시간</td><td class="num">9.79시간</td><td class="num">+0.38</td><td>이탈자가 긺</td></tr>
+            <tr><td>주당 휴무일</td><td class="num">1.77일</td><td class="num">2.00일</td><td class="num">-0.34</td><td>이탈자가 적음</td></tr>
+            <tr><td>경로 난이도(10점)</td><td class="num text-risk">6.21</td><td class="num">5.22</td><td class="num">+0.39</td><td>이탈자가 높음</td></tr>
+            <tr><td>성과급 비중</td><td class="num text-risk">0.32</td><td class="num">0.26</td><td class="num">+0.39</td><td>이탈자가 높음</td></tr>
+            <tr><td>근속 개월</td><td class="num">13.7개월</td><td class="num">17.1개월</td><td class="num">-0.27</td><td>이탈자가 짧음</td></tr>
+            <tr><td>월 소득</td><td class="num">358만원</td><td class="num">362만원</td><td class="num">-0.06</td><td>차이 작음 (p=0.14, 유의하지 않음)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 이탈 요인 세 묶음 정리 -->
+      <div class="grid grid-3">
+        <article class="card card-accent-top">
+          <span class="badge badge-navy" style="margin-bottom: 8px;">묶음 1 · 근무 부담</span>
+          <h3 class="card-title">일 자체가 힘든 환경</h3>
+          <p class="card-sub">근무시간, 휴무일, 경로 난이도, 일 배송량, 야간 비율, 출퇴근 시간 — 업무 강도가 높은 기사가 더 많이 이탈</p>
+        </article>
+        <article class="card card-gold-top">
+          <span class="badge badge-gold" style="margin-bottom: 8px;">묶음 2 · 관리·소통</span>
+          <h3 class="card-title">소통 기회와 직무 만족</h3>
+          <p class="card-sub">1:1 면담 횟수, 직무 만족도 — 이야기할 기회가 적고 만족도가 낮은 기사가 이탈</p>
+        </article>
+        <article class="card card-accent-top">
+          <span class="badge badge-navy" style="margin-bottom: 8px;">묶음 3 · 처우·경력</span>
+          <h3 class="card-title">급여보다 구조와 안전</h3>
+          <p class="card-sub">월 소득(p=0.14) 차이는 작고, 성과급 비중이 높거나 근속이 짧고 부상이 잦을수록 이탈</p>
+        </article>
+      </div>
+    </section>
+
+    <nav class="page-pager" aria-label="페이지 이동">
+      <a href="about.html" class="pager-link prev"><span class="pager-dir">← 이전 페이지</span><span class="pager-title">프로젝트 소개</span></a>
+      <a href="prediction-model.html" class="pager-link next"><span class="pager-dir">다음 페이지 →</span><span class="pager-title">AI 예측 모델</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>쿠팡 배송기사 이탈 예측과 리텐션 정책</strong> · 한림대학교 경영학과 · AI 스마트워크 · 왕린</div>
+      <div class="footer-links"><a href="report.html">PDF 보고서 보기</a><a href="conclusion.html">최종 결론</a></div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="backToTop" aria-label="맨 위로 이동"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 15l-6-6-6 6"/></svg></button>
+
+  <script src="../data/analysis-data.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/interactions.js"></script>
+  <script src="../js/charts.js"></script>
+  <script src="../js/music-player.js"></script>
+</body>
+</html>
